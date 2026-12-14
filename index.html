@@ -4,41 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Research poster on how local liquidity helps warn of USDC–USDT depegs in Uniswap V3.">
-  <meta name="theme-color" content="#102f3a">
+  <meta name="theme-color" content="#102744">
   <title>Can Liquidity Dynamics Warn of a Stablecoin Depeg?</title>
   <style>
-    :root { color-scheme: light; font: 16px/1.53 Arial, sans-serif; color: #132f39; background: #f5f8f7; }
+    :root { color-scheme: light; font: 16px/1.53 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #1f3147; background: #ffffff; }
     * { box-sizing: border-box; }
     body { margin: 0; }
     .wrap { max-width: 1030px; width: calc(100% - 40px); margin-inline: auto; }
-    header { background: #102f3a; color: #fff; padding: 34px 0 29px; }
-    header p { color: #abe5d2; font-size: .9rem; font-weight: 700; margin: 0 0 10px; }
-    h1 { font: bold clamp(2rem, 5vw, 3.25rem)/1.12 Georgia, serif; margin: 0; max-width: 24ch; letter-spacing: -.025em; }
-    main { padding-block: 21px 34px; }
+    header { color: #102744; padding: 32px 0 24px; }
+    header p { color: #185da9; font-size: .9rem; font-weight: 700; margin: 0 0 10px; }
+    h1 { font: 500 clamp(1.9rem, 4vw, 2.75rem)/1.12 "Helvetica Neue", Helvetica, Arial, sans-serif; margin: 0; max-width: 26ch; letter-spacing: -.025em; }
+    main { border-top: 1px solid #cdd8e4; padding-block: 21px 34px; }
     .intro { max-width: 76ch; margin: 0 0 16px; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
-    .actions a { color: #132f39; background: #fff; border: 1px solid #aebfbc; border-radius: 6px; padding: 7px 12px; text-decoration: none; font-weight: 700; }
-    .actions a:first-child { color: #fff; background: #006b62; border-color: #006b62; }
+    .actions a { color: #1f3147; background: #fff; border: 1px solid #bacade; border-radius: 6px; padding: 7px 12px; text-decoration: none; font-weight: 700; }
+    .actions a:first-child { color: #fff; background: #185da9; border-color: #185da9; }
     a:focus-visible { outline: 3px solid #4587c1; outline-offset: 3px; }
     figure { margin: 0; }
-    img { display: block; width: 100%; height: auto; border: 1px solid #cbd9d7; }
+    .credit { font-size: .9rem; color: #53657b; }
+    img { display: block; width: 100%; height: auto; border: 1px solid #cdd8e4; }
   </style>
 </head>
 <body>
   <header><div class="wrap">
-    <p>Research poster</p>
+    <p>Digital Money and the Future of the Payments System · Central Bank of Ireland, Dublin</p>
     <h1>Can Liquidity Dynamics Warn of a Stablecoin Depeg?</h1>
   </div></header>
   <main class="wrap">
-    <p class="intro">See how liquidity around the current price determines the cost of moving it, and how the model uses liquidity around parity to forecast and warn of a USDC–USDT depeg.</p>
+    <p class="intro">A 1:1 quote can hide one-sided liquidity. In the USDC/USDT pool on Uniswap V3, removing local liquidity shape from the model cut the value of early warnings by 26.5% on the holdout, even with aggregate depth still available.</p>
     <nav class="actions" aria-label="Poster resources">
       <a href="poster.pdf">Download A0 poster PDF</a>
       <a href="/stablecoin-depeg-poster/">Research page</a>
       <a href="https://github.com/QuantLet/onchain-insights">Replication code</a>
     </nav>
     <figure>
-      <a href="poster.pdf"><img src="poster-preview.png" width="1680" height="1189" alt="Poster showing directional tick depth, how SCQF turns liquidity features into a warning, and how warning value falls when local liquidity shape is removed."></a>
+      <a href="poster.pdf"><img src="poster-preview.png" width="1680" height="1189" alt="USDC/USDT liquidity near parity, an alert five hours before the 4 February 2026 depeg, and warning values for SCQF and its benchmarks."></a>
     </figure>
+    <p class="credit">Funded by the European Union through Horizon Europe under the Marie Skłodowska-Curie Actions, MSCA DIGITAL, grant 101119635.</p>
   </main>
 </body>
 </html>
