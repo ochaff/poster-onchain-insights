@@ -31,14 +31,17 @@
     <h1>Can Liquidity Dynamics Warn of a Stablecoin Depeg?</h1>
   </div></header>
   <main class="wrap">
-    <p class="intro">A 1:1 quote can hide one-sided liquidity. In the USDC/USDT pool on Uniswap V3, removing local liquidity shape from the model cut the value of early warnings by 26.5% on the holdout, even with aggregate depth still available.</p>
+    <p class="intro">The USDC/USDT pool on Uniswap V3 held about $32.5 million. Use the slider to see how little liquidity stood between tick +13 and the depeg threshold near +15.</p>
     <nav class="actions" aria-label="Poster resources">
       <a href="poster.pdf">Download A0 poster PDF</a>
       <a href="/stablecoin-depeg-poster/">Research page</a>
       <a href="https://github.com/QuantLet/onchain-insights">Replication code</a>
     </nav>
+    <depeg-history id="hourly"><p>At the start of the alert hour, moving from tick +12 to +13 would have taken about 763,000 USDT. The next two ticks together required only 73,000 USDT.</p></depeg-history>
+    <script defer src="february-depth.js"></script>
+    <p>At a cost ratio of 10%, all six full-model runs flagged the 4 February depeg five hours ahead. One of six did so without local liquidity shape. Across the 2025 to 2026 holdout, removing these features cut weighted warning value by 26.5%.</p>
     <figure>
-      <a href="poster.pdf"><img src="poster-preview.png" width="1680" height="1189" alt="USDC/USDT liquidity near parity, an alert five hours before the 4 February 2026 depeg, and warning values for SCQF and its benchmarks."></a>
+      <a href="poster.pdf"><img src="poster-preview.png" width="1680" height="1189" alt="Poster comparing USDC/USDT liquidity at 08:00, 12:00 and 16:00 UTC on 4 February 2026 with the five-hour depeg warning and holdout results."></a>
     </figure>
     <p class="credit">Funded by the European Union through Horizon Europe under the Marie Skłodowska-Curie Actions, MSCA DIGITAL, grant 101119635.</p>
   </main>
