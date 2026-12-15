@@ -23,6 +23,11 @@
     figure { margin: 0; }
     .credit { font-size: .9rem; color: #53657b; }
     img { display: block; width: 100%; height: auto; border: 1px solid #cdd8e4; }
+    .case-study {margin:18px 0 25px;color:#102744}
+    .case-study>summary {cursor:pointer;color:#185da9;font-size:1.04rem;font-weight:550;line-height:1.35}
+    .case-study>summary:focus-visible {outline:3px solid #478ce0;outline-offset:3px}
+    .case-study[open]>summary {margin-bottom:16px}
+    .case-study[open] {margin-bottom:18px}
   </style>
 </head>
 <body>
@@ -31,17 +36,22 @@
     <h1>Can Liquidity Dynamics Warn of a Stablecoin Depeg?</h1>
   </div></header>
   <main class="wrap">
-    <p class="intro">The USDC/USDT pool on Uniswap V3 held about $32.5 million. Use the slider to see how little liquidity stood between tick +13 and the depeg threshold near +15.</p>
+    <p class="intro">A 1:1 quote can hide large differences in how much a payment moves the price. Across 38,045 hours on Uniswap V3, local liquidity helped our model forecast USDC/USDT deviations. Its warnings outperformed six direct depeg classifiers on weighted value.</p>
     <nav class="actions" aria-label="Poster resources">
       <a href="poster.pdf">Download A0 poster PDF</a>
       <a href="/stablecoin-depeg-poster/">Research page</a>
       <a href="https://github.com/QuantLet/onchain-insights">Replication code</a>
+      <a href="https://doi.org/10.5281/zenodo.18339067">Study data</a>
     </nav>
-    <depeg-history id="hourly"><p>At the start of the alert hour, moving from tick +12 to +13 would have taken about 763,000 USDT. The next two ticks together required only 73,000 USDT.</p></depeg-history>
-    <script defer src="february-depth.js"></script>
-    <p>At a cost ratio of 10%, all six full-model runs flagged the 4 February depeg five hours ahead. One of six did so without local liquidity shape. Across the 2025 to 2026 holdout, removing these features cut weighted warning value by 26.5%.</p>
+    <study-results><p>At 15 basis points, SCQF ranked first in both 2024 validation and the 2025 to 2026 holdout. Removing local liquidity shape reduced weighted warning value by 11% and 26.5%, respectively.</p></study-results>
+    <script defer src="study-results.js"></script>
+    <details class="case-study">
+      <summary>Case study · One depeg hour by hour</summary>
+      <depeg-history id="hourly"><p>At the start of the alert hour, moving from tick +12 to +13 would have taken about 763,000 USDT. The next two ticks together required only 73,000 USDT.</p></depeg-history>
+      <script defer src="february-depth.js"></script>
+    </details>
     <figure>
-      <a href="poster.pdf"><img src="poster-preview.png" width="1680" height="1189" alt="Poster comparing USDC/USDT liquidity at 08:00, 12:00 and 16:00 UTC on 4 February 2026 with the five-hour depeg warning and holdout results."></a>
+      <a href="poster.pdf"><img src="poster-preview.png" width="1680" height="1189" alt="Study poster showing weekly USDC/USDT liquidity from 2022 to 2026, forecast accuracy, the value of warnings, and the contribution of local liquidity across two evaluation periods."></a>
     </figure>
     <p class="credit">Funded by the European Union through Horizon Europe under the Marie Skłodowska-Curie Actions, MSCA DIGITAL, grant 101119635.</p>
   </main>
